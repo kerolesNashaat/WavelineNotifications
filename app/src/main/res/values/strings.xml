@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Waveline Notifications</string>
+
+    <!-- List screen (Activity A) -->
+    <string name="list_title">Waveline Notifications</string>
+    <string name="action_cancel_all">Cancel All</string>
+    <string name="list_empty">No notifications available.</string>
+    <string name="list_error">Couldn\'t load notifications.</string>
+    <string name="action_retry">Retry</string>
+    <string name="all_notifications_cancelled">All scheduled notifications cancelled.</string>
+    <string name="cancel_all_dialog_title">Cancel all notifications?</string>
+    <string name="cancel_all_dialog_message">This will cancel every scheduled notification.</string>
+    <string name="nothing_to_cancel">No scheduled notifications to cancel.</string>
+    <string name="item_scheduled_badge">Scheduled</string>
+
+    <!-- Detail screen (Activity B) -->
+    <string name="detail_title">Notification</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="schedule_this_notification">Schedule this notification</string>
+    <string name="status_scheduled">Scheduled · fires in %1$d seconds</string>
+    <string name="status_not_scheduled">Not scheduled</string>
+    <string name="schedule_dialog_title">Schedule this notification?</string>
+    <string name="schedule_dialog_message">\"%1$s\" will fire in %2$d seconds.</string>
+    <string name="cancel_dialog_title">Cancel this notification?</string>
+    <string name="cancel_dialog_message">The scheduled notification will be cancelled.</string>
+    <string name="notification_scheduled">Scheduled — fires in %1$d seconds.</string>
+    <string name="notification_cancelled">Notification cancelled.</string>
+
+    <!-- Dialogs -->
+    <string name="dialog_yes">Yes</string>
+    <string name="dialog_no">No</string>
+
+    <!-- Notification channel -->
+    <string name="channel_name">Scheduled alerts</string>
+    <string name="channel_description">Local notifications scheduled from the app.</string>
+</resources>
