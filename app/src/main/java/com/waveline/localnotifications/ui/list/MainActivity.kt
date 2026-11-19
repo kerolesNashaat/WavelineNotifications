@@ -31,8 +31,8 @@ import kotlinx.coroutines.launch
 /**
  * Activity A. Loads notifications (with a progress bar), lists them in a
  * RecyclerView, lets the user open a notification (Activity B), and cancels all
- * scheduled notifications from the action bar. Reloads when the app returns from
- * the background.
+ * scheduled notifications from the action bar. Reloads when the list is shown again
+ * after the app returned from the background.
  */
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -47,20 +47,16 @@ class MainActivity : AppCompatActivity() {
     private val notificationPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* no-op */ }
 
-    // Reloads the feed only when the whole app returns from the background. Gated on
-    // a prior ON_STOP so it never fires on first launch, config changes, or in-app
-    // navigation (e.g. returning from Activity B); the ViewModel does the initial load.
+    // Set when the whole app goes to the background (process ON_STOP), whichever
+    // screen was on top. The reload itself runs in this Activity's onStart, so it
+    // happens when the list is actually shown again: straight away if the app was
+    // backgrounded from the list, or on navigating back if it was backgrounded from
+    // Activity B. First launch, rotation and plain in-app navigation never set it;
+    // the ViewModel does the initial load.
     private var wasBackgrounded = false
-    private val appForegroundObserver = object : DefaultLifecycleObserver {
+    private val appBackgroundObserver = object : DefaultLifecycleObserver {
         override fun onStop(owner: LifecycleOwner) {
             wasBackgrounded = true
-        }
-
-        override fun onStart(owner: LifecycleOwner) {
-            if (wasBackgrounded) {
-                wasBackgrounded = false
-                viewModel.onIntent(ListIntent.Load)
-            }
         }
     }
 
@@ -81,11 +77,19 @@ class MainActivity : AppCompatActivity() {
         observeEffects()
         requestNotificationPermissionIfNeeded()
 
-        ProcessLifecycleOwner.get().lifecycle.addObserver(appForegroundObserver)
+        ProcessLifecycleOwner.get().lifecycle.addObserver(appBackgroundObserver)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (wasBackgrounded) {
+            wasBackgrounded = false
+            viewModel.onIntent(ListIntent.Load)
+        }
     }
 
     override fun onDestroy() {
-        ProcessLifecycleOwner.get().lifecycle.removeObserver(appForegroundObserver)
+        ProcessLifecycleOwner.get().lifecycle.removeObserver(appBackgroundObserver)
         super.onDestroy()
     }
 
