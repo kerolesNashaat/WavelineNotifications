@@ -22,6 +22,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import com.waveline.localnotifications.R
 import com.waveline.localnotifications.databinding.ActivityMainBinding
+import com.waveline.localnotifications.ui.common.applySystemBarsPadding
+import com.waveline.localnotifications.ui.common.enableEdgeToEdgeWithLightStatusIcons
 import com.waveline.localnotifications.ui.detail.DetailActivity
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -63,10 +65,13 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdgeWithLightStatusIcons()
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
+        binding.appBar.applySystemBarsPadding(top = true)
+        binding.recyclerView.applySystemBarsPadding(bottom = true)
 
         setupRecyclerView()
         binding.swipeRefresh.setOnRefreshListener { viewModel.onIntent(ListIntent.Refresh) }

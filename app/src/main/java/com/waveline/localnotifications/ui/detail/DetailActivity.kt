@@ -16,6 +16,8 @@ import com.google.android.material.snackbar.Snackbar
 import com.waveline.localnotifications.R
 import com.waveline.localnotifications.domain.model.NotificationItem
 import com.waveline.localnotifications.databinding.ActivityDetailBinding
+import com.waveline.localnotifications.ui.common.applySystemBarsPadding
+import com.waveline.localnotifications.ui.common.enableEdgeToEdgeWithLightStatusIcons
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -34,9 +36,12 @@ class DetailActivity : AppCompatActivity() {
     private var isScheduled = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdgeWithLightStatusIcons()
         super.onCreate(savedInstanceState)
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        binding.appBar.applySystemBarsPadding(top = true)
+        binding.scrollView.applySystemBarsPadding(bottom = true)
 
         setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
