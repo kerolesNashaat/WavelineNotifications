@@ -10,4 +10,11 @@
         <item name="colorOnTertiaryContainer">@color/purple_on_tertiary_container</item>
     </style>
 
+    <!-- Toolbars sit on the purple primary colour in both light and dark mode, so
+         their title, action items and icons always use the light "on primary" colour. -->
+    <style name="ThemeOverlay.WavelineNotifications.Toolbar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="actionMenuTextColor">@color/purple_on_primary</item>
+        <item name="colorControlNormal">@color/purple_on_primary</item>
+    </style>
+
 </resources>
