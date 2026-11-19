@@ -40,6 +40,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 
     testOptions {
@@ -69,6 +70,7 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.scalars)
     implementation(libs.okhttp)
+    implementation(libs.okhttp.logging.interceptor)
 
     // Persistence
     implementation(libs.androidx.datastore.preferences)
